@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayPulse test checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Test checkout</h1>
+      <p>Send a payment to the PayPulse API and watch it land on the live dashboard.
+         Use test card numbers only.</p>
+    </header>
+
+    <form id="pay-form" novalidate>
+      <label for="card">Card number</label>
+      <input id="card" inputmode="numeric" autocomplete="off" value="4111 1111 1111 1111">
+
+      <div class="row">
+        <div>
+          <label for="merchant">Merchant</label>
+          <select id="merchant">
+            <option>Swiggy</option><option>Flipkart</option><option>IRCTC</option>
+            <option>BookMyShow</option><option>Croma</option><option>Apollo Pharmacy</option>
+          </select>
+        </div>
+        <div>
+          <label for="amount">Amount (INR)</label>
+          <input id="amount" type="number" min="1" step="0.01" value="1499">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="country">Card used in</label>
+          <select id="country">
+            <option value="IN">India</option><option value="US">United States</option>
+            <option value="GB">United Kingdom</option><option value="SG">Singapore</option>
+            <option value="AE">UAE</option>
+          </select>
+        </div>
+        <div>
+          <label for="channel">Channel</label>
+          <select id="channel">
+            <option value="ecommerce">Online</option><option value="pos">In store</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" id="pay-btn">Pay now</button>
+    </form>
+
+    <section aria-labelledby="scenarios-title">
+      <h2 id="scenarios-title">Trigger a fraud rule</h2>
+      <p class="hint">Each button sends payments with the card number above.</p>
+      <div class="scenarios">
+        <button type="button" data-scenario="large">Large purchase (INR 75,000)</button>
+        <button type="button" data-scenario="travel">Same card, second country</button>
+        <button type="button" data-scenario="burst">Rapid burst (6 payments)</button>
+        <button type="button" data-scenario="testing">Card testing (4 tiny payments)</button>
+      </div>
+    </section>
+
+    <section aria-live="polite" aria-labelledby="result-title">
+      <h2 id="result-title">Results</h2>
+      <p id="empty" class="hint">No payments sent yet.</p>
+      <ul id="history"></ul>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+:root {
+  --ink: #1b2a41;
+  --muted: #5f6f84;
+  --mist: #edf1f5;
+  --panel: #ffffff;
+  --rail: #d6dee7;
+  --approved: #167c6b;
+  --flagged: #9a6412;
+  --declined: #b83247;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  font: 16px/1.5 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 1.75rem; margin: 0 0 4px; }
+h2 { font-size: 1.1rem; margin: 32px 0 4px; }
+header p, .hint { color: var(--muted); margin: 0 0 16px; max-width: 60ch; }
+
+form { background: var(--panel); border: 1px solid var(--rail); border-radius: 6px; padding: 20px; }
+label { display: block; font-weight: 500; font-size: 0.9rem; margin: 12px 0 4px; }
+label:first-child { margin-top: 0; }
+input, select {
+  width: 100%; padding: 10px 12px; font: inherit; color: inherit;
+  border: 1px solid var(--rail); border-radius: 6px; background: #fff;
+}
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; gap: 0; } }
+
+button {
+  font: inherit; font-weight: 500; cursor: pointer; border-radius: 6px;
+  border: 1px solid var(--ink); background: #fff; color: var(--ink); padding: 10px 14px;
+}
+button:hover { background: var(--mist); }
+button:disabled { opacity: 0.5; cursor: wait; }
+#pay-btn { width: 100%; margin-top: 20px; background: var(--ink); color: #fff; }
+#pay-btn:hover { background: #2c4062; }
+:focus-visible { outline: 3px solid #5b9bd5; outline-offset: 2px; }
+
+.scenarios { display: flex; flex-wrap: wrap; gap: 8px; }
+
+#history { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+#history li {
+  background: var(--panel); border: 1px solid var(--rail); border-left-width: 5px;
+  border-radius: 6px; padding: 10px 14px;
+}
+#history li.approved { border-left-color: var(--approved); }
+#history li.flagged { border-left-color: var(--flagged); }
+#history li.declined, #history li.error { border-left-color: var(--declined); }
+#history strong { text-transform: capitalize; }
+#history small { display: block; color: var(--muted); }
